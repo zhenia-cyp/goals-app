@@ -1,0 +1,209 @@
+.goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  min-height: 100vh;
+  background-color: #f7f7f7;
+
+  .goal-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: #fff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 20px;
+        margin-top: 20px;
+        max-width: 1200px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+  .line-through {
+  text-decoration: line-through;
+}
+
+  .goal-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+
+    &:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 4px rgba(0, 123, 255, 0.6);
+    }
+  }
+
+  .goal-button {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #007bff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #0056b3;
+    }
+
+    &:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+  }
+
+
+  .radio-name {
+    margin-left: 5px;
+    margin-right: 5px;
+
+    input{
+        margin-right: 5px;
+    }
+  }
+  .step-line {
+  display: flex;           // рядок
+  align-items: center;     // вирівнювання по вертикалі
+}
+
+ .step-text {
+  margin-left: 5px;        // 🔹 відступ між чекбоксом і текстом
+}
+
+ .delete-btn {
+  margin-left: 10px;       // 🔹 відступ від тексту
+  color: #000000;          // червоний
+  font-size: 1.1rem;       // трохи більший розмір
+  background: none;
+  outline: none;
+  border: none;            // без обводки
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #f44336;        // темно-червоний при наведенні
+  }
+}
+
+}
+
+.font-bold, .my-goals {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.radio-buttons {
+    margin-bottom: 10px;
+  }
+
+input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.goal-button-group {
+  display: flex;
+  flex-direction: column; // ✅ розташувати кнопки у стовпчик
+  align-items: flex-start; // або center, якщо треба по центру
+  margin-top: 0.5rem;
+
+  button {
+    width: 100%; // ✅ однакова ширина
+    max-width: 300px;
+    outline: none// ✅ обмеження
+  }
+  button:focus {
+    outline: none
+  }
+
+}
+
+
+.export-button {
+  margin-top: 5px; // ✅ Відступ між кнопками
+  padding: 0.5rem 1rem;
+  background-color: #3b82f6; // синій
+  color: white;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s;
+  font-weight: bold;
+  margin-bottom: 10px;
+
+  &:hover {
+    background-color: #2563eb; // темніший синій
+  }
+
+  &.exported {
+    background-color: #9ca3af; // сірий
+    cursor: not-allowed;
+  }
+
+  &.loading {
+    background-color: #fbbf24; // жовтий для "Exporting..."
+    cursor: wait;
+  }
+}
+
+
+.selected-export-button {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #3b82f6; // синій
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #2563eb;
+  }
+
+  &:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+  }
+}
+
+.goal-title-delete {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.goal-title {
+  margin: 0;
+  font-size: 16px;
+}
+
+.delete-goal-button {
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 10px;
+}
+
+.delete-goal-button:hover {
+  color: #1a1919;
+}
+

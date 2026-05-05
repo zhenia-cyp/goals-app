@@ -1,0 +1,128 @@
+services:
+  frontend:
+    build:
+      context: ./frontend/
+      dockerfile: Dockerfile.dev
+    container_name: frontend
+    depends_on:
+      - web
+    ports:
+      - "80:3000"
+    volumes:
+      - ./frontend:/app
+    command: npm run dev
+    networks:
+      - main_network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fastapi_app
+    ports:
+       - "${PORT}:${PORT}"
+       - "5678:5678"
+    depends_on:
+      - db
+      - redis
+      - celery
+    environment:
+      DATABASE_URL: "${DATABASE_URL}"
+      REDIS_URL: "${REDIS_URL}"
+      OAUTHLIB_INSECURE_TRANSPORT: "1"
+    command: sh entrypoint.sh
+    env_file: .env
+    networks:
+      - main_network
+    volumes:
+      - .:/app
+
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8000/health_check" ]
+      interval: 3600s
+      retries: 3
+      start_period: 20s
+      timeout: 5s
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - main_network
+    env_file: .env
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+       - "${REDIS_PORT}:${REDIS_PORT}"
+    networks:
+      - main_network
+    env_file: .env
+
+  celery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    depends_on:
+      - redis
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    command: celery -A celery_tasks.tasks worker --loglevel=info --hostname=celery@worker1
+
+    networks:
+      - main_network
+
+  flower:
+    image: mher/flower
+    container_name: celery_flower
+    restart: always
+    depends_on:
+      - redis
+      - celery
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - FLOWER_UNAUTHENTICATED_API=true
+    ports:
+      - "5555:5555"  # http://localhost:5555
+    networks:
+      - main_network
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - main_network
+
+
+networks:
+  main_network:
+    name: main_network
+    driver: bridge
+
+volumes:
+  postgres_data:
+  mongo_data:
+
+

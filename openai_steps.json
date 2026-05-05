@@ -1,0 +1,122 @@
+[
+    {
+        "title": "Step 1: Introduction to Golang",
+        "goal": "how to become junior golang dev",
+        "description": "Begin by understanding the basics of Golang, including its syntax and main features. This includes setting up your development environment and writing your first 'Hello, World!' program.",
+        "start_date": "2025-05-27",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 2: Study the Standard Library",
+        "goal": "how to become junior golang dev",
+        "description": "Dive into the Go standard library to learn about its key packages such as fmt, os, and io. Practice using these libraries in simple projects to reinforce your understanding.",
+        "start_date": "2025-06-03",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 3: Understand Concurrency",
+        "goal": "how to become junior golang dev",
+        "description": "Learn about Go's concurrency model which uses goroutines and channels. Building small applications that utilize concurrent processing techniques will solidify this knowledge.",
+        "start_date": "2025-06-10",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 4: Explore Data Structures and Algorithms",
+        "goal": "how to become junior golang dev",
+        "description": "Familiarize yourself with common data structures like slices, maps, and structs in Go, as well as algorithms. Implement them in code to see how they can optimize solutions.",
+        "start_date": "2025-06-17",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 5: Work with Web Frameworks",
+        "goal": "how to become junior golang dev",
+        "description": "Start building web applications using popular Go frameworks such as Gin and Echo. Understand how to set up RESTful APIs, handle HTTP requests, and integrate JSON.",
+        "start_date": "2025-06-24",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 6: Implement Testing",
+        "goal": "how to become junior golang dev",
+        "description": "Learn about Go’s testing framework and how to write unit tests for your application. Use tools like 'go test' to automate your testing process.",
+        "start_date": "2025-07-01",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 7: Manage Dependencies",
+        "goal": "how to become junior golang dev",
+        "description": "Understand how to manage dependencies in Go with tools like `go mod` for module management, ensuring your projects are maintainable and version controlled.",
+        "start_date": "2025-07-08",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 8: Work on Open Source Projects",
+        "goal": "how to become junior golang dev",
+        "description": "Contribute to open source Go projects to gain real-world experience. This will provide practical exposure and help solidify your understanding of the language.",
+        "start_date": "2025-07-15",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 9: Optimize Performance",
+        "goal": "how to become junior golang dev",
+        "description": "Focus on writing efficient Go code by understanding profiling tools and optimization techniques that go beyond basic syntax correctness.",
+        "start_date": "2025-07-22",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    },
+    {
+        "title": "Step 10: Prepare for Interviews",
+        "goal": "how to become junior golang dev",
+        "description": "Finally, prepare for technical interviews by practicing common Golang interview questions and coding challenges. Focus on problem-solving skills and code clarity.",
+        "start_date": "2025-07-29",
+        "schedule": {
+            "Tuesday": {
+                "from_time": "05:15",
+                "to_time": "11:00"
+            }
+        }
+    }
+]

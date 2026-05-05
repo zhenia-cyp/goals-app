@@ -1,0 +1,40 @@
+stages:
+  - pull-backend
+  - test-backend
+  - build-backend
+
+pull-backend:
+  stage: pull-backend
+  tags:
+    - aws
+  script:
+    - echo "Pulling latest changes from main..."
+    - git pull origin main
+  only:
+    - main
+
+test-backend:
+  stage: test-backend
+  tags:
+    - aws
+  script:
+    - echo "Starting stage with pytest ..."
+    - docker compose -f docker-compose.dev.yml up -d --build
+    - docker exec fastapi_app pytest
+    - docker compose -f docker-compose.dev.yml down
+  only:
+    - main
+
+build-backend:
+  stage: build-backend
+  tags:
+    - aws
+  script:
+    - echo "Starting build-backend stage..."
+    - docker compose -f docker-compose.dev.yml up --build --remove-orphans -d
+  only:
+    - main
+  dependencies:
+    - test-backend
+
+

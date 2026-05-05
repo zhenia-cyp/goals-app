@@ -1,0 +1,26 @@
+2024-12-03 19:49:29,407 - services.auth - WARNING - Failed login attempt for user: user1@example.com
+
+2024-12-06 16:15:39,845 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-06 16:15:39,846 - main - WARNING - TokenError
+2024-12-06 17:24:47,355 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-06 17:24:47,355 - main - WARNING - TokenError
+2024-12-06 17:25:29,935 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-06 17:25:29,936 - main - WARNING - TokenError
+2024-12-06 19:44:23,621 - main - WARNING - CredentialsException
+2024-12-08 08:17:41,475 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-08 08:17:41,495 - main - WARNING - TokenError
+2024-12-11 18:53:33,101 - routers.health_check - ERROR - Failed to connect to Redis database: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+2024-12-11 18:54:55,837 - routers.health_check - ERROR - Failed to connect to Redis database: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+2024-12-11 19:09:02,051 - routers.health_check - ERROR - Failed to connect to database: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+2024-12-11 19:18:30,229 - routers.health_check - ERROR - Failed to connect to database: greenlet_spawn has not been called; can't call await_only() here. Was IO attempted in an unexpected place? (Background on this error at: https://sqlalche.me/e/20/xd2s)
+2024-12-11 20:20:38,545 - main - WARNING - CredentialsException
+2024-12-11 20:21:01,233 - main - WARNING - CredentialsException
+2024-12-12 11:23:00,861 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-12 11:23:00,864 - main - WARNING - TokenError
+2024-12-13 09:52:58,613 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-13 09:52:58,614 - main - WARNING - TokenError
+2024-12-13 10:00:25,742 - services.user - ERROR - Error method get_user_by_token(): Token has expired
+2024-12-13 10:00:25,743 - main - WARNING - TokenError
+2024-12-15 16:29:23,312 - services.user - ERROR - Error method get_user_by_token(): Invalid token
+2024-12-15 16:29:23,313 - main - WARNING - TokenError
+2025-01-27 15:23:11,445 - main - WARNING - CredentialsException
